@@ -7,7 +7,7 @@
 
 @media(max-width:860px){
   .sig-metrics{grid-template-columns:1fr 1fr}
-  .pricing-grid{grid-template-columns:1fr}
+  .disc-wrap h2{font-size:24px}
   .admin-desk-tabs{flex-direction:column}
 }
 @media(max-width:680px){

@@ -8,6 +8,7 @@ import { STOCKS } from '../data/symbols.js';
 import { S } from '../state/store.js';
 import { applyEarningsGate } from '../strategy/earnings.js';
 import { renderLevelsBox } from './levels-box.js';
+import { neutralDetail, neutralLabel } from './describe.js';
 import { applyPremiumState } from './premium.js';
 import { renderTradeLog } from './trade-log.js';
 
@@ -34,15 +35,15 @@ export function refreshModalSignals(sym) {
 
   // Precision signal
   const ps = document.getElementById('modalPrecSignal');
-  if (ps) { ps.textContent = pSig?.label || 'N/A'; ps.className = `big-signal sig-badge ${sigClass(pSig?.label)}`; }
+  if (ps) { ps.textContent = neutralLabel(pSig?.label); ps.className = `big-signal sig-badge ${sigClass(pSig?.label)}`; }
   const pd = document.getElementById('modalPrecDetail');
-  if (pd) pd.textContent = pSig?.detail || '—';
+  if (pd) pd.textContent = neutralDetail(sig, 'precision', sym, d);
 
   // Momentum signal
   const ms = document.getElementById('modalMomSignal');
-  if (ms) { ms.textContent = mSig?.label || 'N/A'; ms.className = `big-signal sig-badge ${sigClass(mSig?.label)}`; }
+  if (ms) { ms.textContent = neutralLabel(mSig?.label); ms.className = `big-signal sig-badge ${sigClass(mSig?.label)}`; }
   const md = document.getElementById('modalMomDetail');
-  if (md) md.textContent = mSig?.detail || '—';
+  if (md) md.textContent = neutralDetail(sig, 'momentum', sym, d);
 
   // Metrics
   const metricsEl = document.getElementById('modalMetrics');
@@ -128,17 +129,17 @@ export function openModal(sym) {
   const meta = sig?.meta || {};
   const pSig = sig?.precision;
   const mSig = sig?.momentum;
-  const loadingMsg = d ? '—' : '⏳ Fetching live data — signals will appear in a moment…';
+  const loadingMsg = d ? '—' : '⏳ Fetching data — the chart read will appear in a moment…';
 
   const ps = document.getElementById('modalPrecSignal');
-  ps.textContent  = pSig?.label || (d ? 'N/A' : '…');
+  ps.textContent  = pSig ? neutralLabel(pSig.label) : (d ? 'N/A' : '…');
   ps.className    = `big-signal sig-badge ${pSig ? sigClass(pSig.label) : 'sig-LOADING'}`;
-  document.getElementById('modalPrecDetail').textContent = pSig?.detail || loadingMsg;
+  document.getElementById('modalPrecDetail').textContent = pSig ? neutralDetail(sig, 'precision', sym, d) : loadingMsg;
 
   const ms = document.getElementById('modalMomSignal');
-  ms.textContent = mSig?.label || (d ? 'N/A' : '…');
+  ms.textContent = mSig ? neutralLabel(mSig.label) : (d ? 'N/A' : '…');
   ms.className   = `big-signal sig-badge ${mSig ? sigClass(mSig.label) : 'sig-LOADING'}`;
-  document.getElementById('modalMomDetail').textContent = mSig?.detail || loadingMsg;
+  document.getElementById('modalMomDetail').textContent = mSig ? neutralDetail(sig, 'momentum', sym, d) : loadingMsg;
 
   // Metrics
   document.getElementById('modalMetrics').innerHTML = `
@@ -186,9 +187,15 @@ export function renderAnalystTab(deskKey, content, stk, analystName, deskName) {
           <div class="analyst-name">${analystName} · ${deskName}</div>
           <div class="analyst-updated">${content.updatedAt ? 'Updated ' + new Date(content.updatedAt).toLocaleDateString('en-GB') : ''}</div>
         </div>
-        ${content.signalOverride ? `<span class="sig-badge ${sigClass(content.signalOverride)}" style="margin-left:auto;padding:5px 12px;font-size:12px;">${content.signalOverride}</span>` : ''}
+        ${content.signalOverride ? `<span class="sig-badge ${sigClass(content.signalOverride)}" style="margin-left:auto;padding:5px 12px;font-size:12px;">${neutralLabel(content.signalOverride)}</span>` : ''}
       </div>
       <div class="analyst-text">${content.analysis.replace(/\n/g,'<br>')}</div>
+      <div class="analyst-disclosure">
+        <strong>Disclosure:</strong> ${positionText(analystName, stk.sym, content.position)}
+        This is ${analystName}'s personal opinion on the chart, published for general information and education.
+        It is not a recommendation to buy, sell or hold ${stk.sym} and does not take your circumstances into account.
+        <a href="#disclosures">Full disclosures</a>.
+      </div>
     `;
     if (content.screenshotUrl) {
       screenshotEl.innerHTML  = `<img src="${content.screenshotUrl}" alt="${stk.sym} chart" onerror="this.parentElement.style.display='none'">`;
@@ -200,6 +207,15 @@ export function renderAnalystTab(deskKey, content, stk, analystName, deskName) {
     commentaryEl.innerHTML = `<div class="analyst-no-content">No analyst commentary added yet for ${stk.sym} — <em>${deskName}</em>.</div>`;
     screenshotEl.style.display = 'none';
   }
+}
+
+// MAR art. 20 / Commission Delegated Regulation 2016/958: anyone publishing a
+// view on a named stock must disclose their own interest in it.
+function positionText(name, sym, position) {
+  if (position === 'long')  return `${name} holds a long position in ${sym}.`;
+  if (position === 'short') return `${name} holds a short position in ${sym}.`;
+  if (position === 'none')  return `${name} holds no position in ${sym}.`;
+  return `${name} has not stated whether they hold ${sym} — treat this as a possible conflict of interest.`;
 }
 
 export function handleModalClick(e) {
