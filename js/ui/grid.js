@@ -6,6 +6,7 @@
 import { fmtPct, fmtPrice, sigClass, sparklineSVG } from '../core/format.js';
 import { STOCKS } from '../data/symbols.js';
 import { S } from '../state/store.js';
+import { neutralLabel } from './describe.js';
 import { openModal } from './modal.js';
 
 export function getSortedStocks() {
@@ -42,7 +43,7 @@ export function renderGrid() {
     grid.appendChild(el);
     renderCard(stk);
   });
-  document.getElementById('gridLabel').textContent = stocks.length + ' stocks · sorted by signal strength';
+  document.getElementById('gridLabel').textContent = stocks.length + ' stocks · strongest pattern matches first';
 }
 
 export function renderCard(stk) {
@@ -81,14 +82,14 @@ export function renderCard(stk) {
       sigBadgesHTML += `
         <div class="sig-badge ${sigClass(pSig.label)}">
           <span class="sig-badge-label">🎯 Precision</span>
-          <span class="sig-badge-val">${pSig.label}</span>
+          <span class="sig-badge-val">${neutralLabel(pSig.label)}</span>
         </div>`;
     }
     if (showMom && mSig) {
       sigBadgesHTML += `
         <div class="sig-badge ${sigClass(mSig.label)}">
           <span class="sig-badge-label">🔥 Momentum</span>
-          <span class="sig-badge-val">${mSig.label}</span>
+          <span class="sig-badge-val">${neutralLabel(mSig.label)}</span>
         </div>`;
     }
   }
@@ -115,10 +116,11 @@ const ta = sig && sig.ta;
     const _pf = sig.meta && sig.meta.profile;
     if (_pf && _pf.best) {
       const _act = !!(sig.precision && sig.precision.edge && sig.precision.strength>=4);
-      bits.push(`<span class="div-tag" style="background:${_act?'rgba(0,200,240,.16)':'rgba(148,163,184,.12)'};color:${_act?'var(--prec)':'var(--t2)'}" title="Best backtested setup for ${stk.sym}: ${_pf.best.name} (+${_pf.best.avg.toFixed(1)}% avg / ${Math.round(_pf.best.win)}% win over 10d, ${_pf.best.n}×)">${_act?'▶ ':''}Edge: ${_pf.best.short} ${Math.round(_pf.best.win)}%</span>`);
+      bits.push(`<span class="div-tag" style="background:${_act?'rgba(0,200,240,.16)':'rgba(148,163,184,.12)'};color:${_act?'var(--prec)':'var(--t2)'}" title="Historical pattern on ${stk.sym}: when it ${_pf.best.name}, the next 10d averaged +${_pf.best.avg.toFixed(1)}% (${Math.round(_pf.best.win)}% positive, ${_pf.best.n}×). In-sample, before costs, not a forecast.">${_act?'▶ ':''}Hist: ${_pf.best.short} ${Math.round(_pf.best.win)}%</span>`);
     }
     if (d.earnDays != null && d.earnDays>=0 && d.earnDays<=14) bits.push(`<span class="div-tag" style="background:rgba(245,158,11,.12);color:var(--amber)" title="Earnings ${d.earnings?d.earnings.date:''}">📅 ${d.earnDays}d</span>`);
-    if (sig.risk && sig.risk.stop!=null && pSig && pSig.strength>=4) bits.push(`<span style="color:var(--t3)" title="Stop / target for the active long setup">⛔ ${sig.risk.stopPct.toFixed(1)}% · 🎯 +${sig.risk.targetPct.toFixed(1)}%</span>`);
+    // Stop/target chip removed: per-stock stop and target levels read as a trade
+    // instruction. See js/ui/describe.js.
     if (bits.length) taRow = `<div class="card-meta-row card-ta-row">${bits.join('')}</div>`;
   }
   const precSet = !!(ac.precision?.analysis);
@@ -139,10 +141,10 @@ const ta = sig && sig.ta;
     ${metaRow}
     ${taRow}
     <div class="card-footer">
-      <button class="view-btn" data-action="modal:open" data-sym="${stk.sym}">View Full Analysis →</button>
+      <button class="view-btn" data-action="modal:open" data-sym="${stk.sym}">View chart &amp; data →</button>
       <div class="analyst-indicator" title="Analyst commentary added">
-        <div class="analyst-dot prec-set ${precSet?'prec-set':''}" title="${precSet?'Precision analysis added':'No precision commentary yet'}"></div>
-        <div class="analyst-dot mom-set ${momSet?'mom-set':''}" title="${momSet?'Momentum analysis added':'No momentum commentary yet'}"></div>
+        <div class="analyst-dot ${precSet?'prec-set':''}" title="${precSet?'Precision analysis added':'No precision commentary yet'}"></div>
+        <div class="analyst-dot ${momSet?'mom-set':''}" title="${momSet?'Momentum analysis added':'No momentum commentary yet'}"></div>
       </div>
     </div>
   `;

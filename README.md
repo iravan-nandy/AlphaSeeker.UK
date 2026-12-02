@@ -145,9 +145,31 @@ file: `js/stats/**` and `js/strategy/**` stay free of DOM, network, clock and
 state; `js/app/load.js` imports no UI; `js/ui/modal.js` does not import
 `grid.js`; no inline `on*` handlers; `responsive.css` stays last.
 
-## Things that are not what they look like
+## What the page is allowed to say
 
-**The premium gate is cosmetic.** Everything runs in the visitor's browser on
+Alpha Seeker is not FCA-authorised, so the public page must read as general
+information, not buy/sell signals on named stocks. FCA perimeter guidance
+(PERG 8.30) treats software that generates specific buy, sell or hold signals as
+investment advice, and paid trading signals were held to be unlawful advice in
+*FCA v 24HR Trading Academy* [2021] EWHC 648 (Ch).
+
+The engine in `js/strategy/` is locked bit-for-bit by `test/golden.mjs`, and its
+labels and prose are written as instructions ("PRECISION LONG", "SELL ALERT",
+"Open first DCA tranche"). Nothing the visitor sees comes from them directly:
+`js/ui/describe.js` maps every engine label to a neutral description of the
+chart state and builds the detail text from the measured numbers only.
+
+Rules for any change to the UI:
+
+- Show engine output through `neutralLabel()` / `neutralDetail()`, never `sig.label` or `sig.detail`.
+- No entry, stop, target, R:R or position-size figures for a named stock.
+- No paid tier, premium gate or "track record" of winners.
+- Every analyst note carries its author's position (the admin panel will not save without one).
+
+
+**There is no paid tier.** `js/ui/premium.js` now always unlocks analyst
+content; the pricing section was replaced by Disclosures. If a paid product is
+ever added, take legal advice first. Note that the gate was always cosmetic: everything runs in the visitor's browser on
 data their browser already has. `js/auth/entitlements.js` keeps that in one
 place and hashes the admin passphrase instead of shipping it in plaintext, but
 that is obfuscation, not security. Making it real needs a server issuing a

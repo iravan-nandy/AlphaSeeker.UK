@@ -3,24 +3,18 @@
    COMMIT 1 IS A PURE MOVE: bodies are byte-identical; only `export`,
    `import` and this header were added. Do not reformat here. */
 
-import { S } from '../state/store.js';
-import { showToast } from './toast.js';
 
+// There is no paid tier: charging for named-stock calls needs FCA authorisation
+// (see the Disclosures section of index.html). All analyst content is visible
+// to everyone, so the blur/lock is never applied. togglePremium is kept only so
+// the 'premium:toggle' action stays registered; nothing in the page calls it.
 export function applyPremiumState() {
   ['precAnalystView', 'momAnalystView', 'tradeLogView'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.classList.toggle('prem-unlocked', S.isPremium || S.isAdmin);
+    if (el) el.classList.add('prem-unlocked');
   });
 }
 
 export function togglePremium() {
-  S.isPremium = !S.isPremium;
-  const btn = document.getElementById('premiumToggleBtn');
-  btn.textContent = S.isPremium ? '✓ Premium Active' : 'Unlock Premium';
-  btn.className   = S.isPremium ? 'btn btn-sm' : 'btn btn-primary btn-sm';
-  if (S.isPremium) btn.style.background = 'var(--green)';
-  else btn.style.background = '';
   applyPremiumState();
-  // In production: integrate Stripe / Beehiiv payment check here
-  if (S.isPremium) showToast('Premium unlocked (demo mode) — connect Stripe for real subscriptions');
 }

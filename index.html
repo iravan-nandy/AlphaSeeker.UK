@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Alpha Seeker Screener | Live Long Setups & Risk Flags — AI · Space · Quantum · Energy · Defence · Tech</title>
-<meta name="description" content="Live long setups and risk flags for hot-theme stocks. Precision 21 EMA pullback entries and Momentum breakout setups from The Alpha Seeker.">
+<title>Alpha Seeker Screener | Technical chart screener — AI · Space · Quantum · Energy · Defence · Tech</title>
+<meta name="description" content="A free technical screener for high-growth theme stocks: trend, volume, key levels and volatility, described in plain English. General information and education, not investment advice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <!-- Stylesheets: source order is load-bearing (zero !important in this project).
@@ -23,10 +23,9 @@
 
 <!-- FILE:// LOCAL SERVER BANNER -->
 <div id="localBanner">
-  ⚠ <strong>Opening from file:// blocks live prices.</strong>
-  Serve it locally for full data:
-  Terminal → <code>cd ~/Downloads && python3 -m http.server 8080</code>
-  then open <code>http://localhost:8080/Alpha-Seeker.html</code>
+  ⚠ <strong>Opening from file:// does not work (ES modules need a real origin).</strong>
+  From the repo folder run <code>python3 -m http.server 8080</code>
+  then open <code>http://localhost:8080/</code>
   <button class="lb-close" data-action="banner:dismiss">✕</button>
 </div>
 
@@ -49,8 +48,8 @@
         <div class="screener-badge">Alphaseeker</div>
       </div>
       <div class="nav-right">
-        <a href="#newsletter" class="btn btn-outline btn-sm">📬 Newsletter</a>
-        <button class="btn btn-primary btn-sm" id="premiumToggleBtn" data-action="premium:toggle">Unlock Premium</button>
+        <a href="#disclosures" class="btn btn-outline btn-sm">Disclosures</a>
+        <a href="#newsletter" class="btn btn-primary btn-sm">📬 Newsletter</a>
       </div>
     </div>
   </div>
@@ -74,9 +73,9 @@
   <div class="container">
     <div class="status-inner">
       <div class="stat-item"><span class="stat-dot"></span><span class="stat-label">Live</span><span class="stat-val" id="liveStatus">Loading…</span></div>
-      <div class="stat-item"><span class="stat-label">Precision Longs</span><span class="stat-val prec" id="precCount">—</span></div>
-      <div class="stat-item"><span class="stat-label">Momentum Longs</span><span class="stat-val mom" id="momCount">—</span></div>
-      <div class="stat-item"><span class="stat-label">Sell Alerts</span><span class="stat-val red" id="sellCount">—</span></div>
+      <div class="stat-item"><span class="stat-label">Pullback patterns</span><span class="stat-val prec" id="precCount">—</span></div>
+      <div class="stat-item"><span class="stat-label">Near highs</span><span class="stat-val mom" id="momCount">—</span></div>
+      <div class="stat-item"><span class="stat-label">Weak-trend flags</span><span class="stat-val red" id="sellCount">—</span></div>
       <div class="stat-item"><span id="dataTime">—</span> <button id="refreshBtn" data-action="data:refresh">↺ Refresh</button></div>
     </div>
   </div>
@@ -115,11 +114,11 @@
   <div class="container">
     <div class="scr-intro">
       <h1 class="scr-h1"><span>Alphaseeker</span> Screener</h1>
-      <p class="scr-p">The live signal engine behind The Alpha Seeker — 24 hot-theme stocks scanned in real time for 21 EMA pullback (Precision) and breakout (Momentum) setups. Free to use.</p>
+      <p class="scr-p">A free technical screener for 84 stocks across 12 growth themes. Each card describes where the chart sits — trend, distance from the 21 EMA, volume, key levels and volatility — using the same mechanical rules for every stock.</p>
     </div>
     <div class="disclaimer-bar">
       <span>⚠️</span>
-      <p><strong>Educational analysis only.</strong> Not personalised financial advice. All signals are auto-generated from price/volume data. Always do your own research. Market data via EODHD &amp; Yahoo Finance. Capital at risk.</p>
+      <p><strong>General information and education only — not investment advice.</strong> We are not authorised by the FCA. Labels describe chart patterns; they are not recommendations to buy, sell or hold. Data may be delayed or wrong. Capital at risk. <a href="#disclosures">Read the disclosures</a>.</p>
     </div>
     <div class="section-label" id="gridLabel">Loading market data…</div>
     <div class="screener-grid" id="screenerGrid"><!-- cards injected by JS --></div>
@@ -132,15 +131,15 @@
     <div class="nl-wrap">
       <div class="nl-left">
         <div class="nl-eyebrow"><span class="nl-dot"></span>The Alpha Seeker Weekly</div>
-        <h2 class="nl-title">The week's best setups, in your inbox every Monday.</h2>
-        <p class="nl-sub">The Alphaseeker engine scans all 24 names every week. We email you the handful that clear our bar — the signal, the catalyst, and the levels — written in plain English. Free.</p>
+        <h2 class="nl-title">A plain-English read on the growth themes, every Monday.</h2>
+        <p class="nl-sub">What the screener saw across the 12 themes last week, what moved and why, and one chart-reading idea explained step by step. Free.</p>
         <ul class="nl-feats">
-          <li><span>&#10003;</span> The top Precision &amp; Momentum setups of the week</li>
-          <li><span>&#10003;</span> The analysis behind each pick — why now, and the risk</li>
-          <li><span>&#10003;</span> Entry, stop &amp; target levels, not just tickers</li>
-          <li><span>&#10003;</span> A macro read on what's moving the themes</li>
+          <li><span>&#10003;</span> Theme-by-theme market structure: what's trending, what's breaking down</li>
+          <li><span>&#10003;</span> The macro backdrop: rates, dollar, crypto and risk appetite</li>
+          <li><span>&#10003;</span> One technique per issue: pullbacks, volume, risk sizing, earnings risk</li>
+          <li><span>&#10003;</span> Our own views, clearly labelled as opinion, with our positions disclosed</li>
         </ul>
-        <p class="nl-foot">Free every Monday. Premium subscribers get the full analyst breakdowns, annotated charts and new-signal alerts &mdash; see pricing below.</p>
+        <p class="nl-foot">General information and education, not investment advice. We are not FCA-authorised and never tell you what to buy or sell.</p>
       </div>
       <div class="nl-card">
         <h3>Subscribe free</h3>
@@ -151,7 +150,7 @@
           <label>First name (optional)</label>
           <input name="name" placeholder="Jordan">
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Get the newsletter &rarr;</button>
-          <p class="nl-note">No spam &middot; unsubscribe anytime</p>
+          <p class="nl-note">We only use your email to send the newsletter &middot; unsubscribe anytime</p>
         </form>
         <!--
           USING SUBSTACK / BEEHIIV? Delete the <form> above and paste your
@@ -180,10 +179,9 @@
       <button class="modal-close" data-action="modal:close">✕</button>
     </div>
     <div class="modal-tabs" id="modalTabs">
-      <button class="modal-tab active" data-tab="auto" data-action="modal:tab" data-tab="auto">📊 Auto Signal</button>
+      <button class="modal-tab active" data-tab="auto" data-action="modal:tab" data-tab="auto">📊 Chart &amp; Data</button>
       <button class="modal-tab" data-tab="precision" data-action="modal:tab" data-tab="precision">🎯 Precision Desk</button>
       <button class="modal-tab" data-tab="momentum" data-action="modal:tab" data-tab="momentum">⚡ Iravan's Desk</button>
-      <button class="modal-tab" data-tab="tradelog" data-action="modal:tab" data-tab="tradelog">📋 Trade Log</button>
     </div>
     <div class="modal-body">
       <!-- Auto Signal Tab -->
@@ -192,7 +190,7 @@
         <div class="chart-frame" id="modalChartFrame"></div>
         <div class="sig-analysis-box">
           <div class="sig-analysis-header">
-            <h4>Precision Desk — Auto Signal</h4>
+            <h4>🎯 Pullback view — screener read</h4>
             <span class="big-signal sig-badge" id="modalPrecSignal"></span>
           </div>
           <div class="sig-detail" id="modalPrecDetail"></div>
@@ -200,7 +198,7 @@
         </div>
         <div class="sig-analysis-box" style="margin-top:14px;">
           <div class="sig-analysis-header">
-            <h4>⚡ Iravan's Desk — Auto Signal</h4>
+            <h4>⚡ Momentum view — screener read</h4>
             <span class="big-signal sig-badge" id="modalMomSignal"></span>
           </div>
           <div class="sig-detail" id="modalMomDetail"></div>
@@ -214,11 +212,6 @@
             <div class="analyst-commentary" id="precCommentary"></div>
             <div class="analyst-screenshot" id="precScreenshot" style="display:none;"></div>
           </div>
-          <div class="prem-overlay">
-            <h4>🔒 Premium Analysis</h4>
-            <p>Sai's full setup breakdown, annotated chart and entry/exit thesis</p>
-            <button class="btn btn-primary btn-sm" data-action="premium:toggle">Unlock for £2.99/mo →</button>
-          </div>
         </div>
       </div>
       <!-- Iravan's Desk Tab -->
@@ -228,76 +221,36 @@
             <div class="analyst-commentary" id="momCommentary"></div>
             <div class="analyst-screenshot" id="momScreenshot" style="display:none;"></div>
           </div>
-          <div class="prem-overlay">
-            <h4>🔒 Premium Analysis</h4>
-            <p>Iravan's full view — high-volatility DCA thesis, targets and risk</p>
-            <button class="btn btn-primary btn-sm" data-action="premium:toggle">Unlock for £2.99/mo →</button>
-          </div>
-        </div>
-      </div>
-      <!-- Trade Log Tab -->
-      <div class="modal-tab-content" id="tab-tradelog">
-        <div class="analyst-view premium-lock prem-unlocked" id="tradeLogView">
-          <div class="prem-blur" id="tradeLogContent">
-            <!-- Injected by renderTradeLog() -->
-          </div>
-          <div class="prem-overlay">
-            <h4>🔒 Trade Log — Premium</h4>
-            <p>Sai's exact entries, exits, stop levels and chart screenshots — every trade, timestamped.</p>
-            <button class="btn btn-primary btn-sm" data-action="premium:toggle">Unlock for £2.99/mo →</button>
-          </div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- PRICING -->
-<section class="pricing-section" id="pricing">
+<!-- DISCLOSURES -->
+<section class="disc-section" id="disclosures">
   <div class="container">
-    <div class="pricing-header">
-      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px;">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite"></span>
-        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--t3)">Pricing</span>
-      </div>
-      <h2>Start free. Upgrade for the edge.</h2>
-      <p>We're building our track record alongside you. The price stays this low while we're starting out.</p>
-    </div>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="pricing-tier">Free</div>
-        <div class="pricing-amount">£0</div>
-        <div class="pricing-period">forever free</div>
-        <ul class="pricing-features">
-          <li><span class="feat-check">✓</span> All 84 stocks across 12 themes</li>
-          <li><span class="feat-check">✓</span> Auto-generated long-setup & risk signals</li>
-          <li><span class="feat-check">✓</span> 21 EMA + volume analysis</li>
-          <li><span class="feat-check">✓</span> Theme & desk filtering</li>
-          <li><span class="feat-x">—</span> <span style="color:var(--t3)">Analyst commentary</span></li>
-          <li><span class="feat-x">—</span> <span style="color:var(--t3)">Annotated chart screenshots</span></li>
-          <li><span class="feat-x">—</span> <span style="color:var(--t3)">Entry / exit thesis</span></li>
-        </ul>
-        <button class="btn btn-outline" style="width:100%;justify-content:center;" data-action="grid:scroll">Use Free Screener</button>
-      </div>
-      <div class="pricing-card featured">
-        <div class="early-bird">Early Bird</div>
-        <div class="pricing-tier">Alpha Access</div>
-        <div class="pricing-amount"><sup>£</sup>2.99</div>
-        <div class="pricing-period">per month · or £19.99/year · locks in forever</div>
-        <ul class="pricing-features">
-          <li><span class="feat-check">✓</span> Everything in Free</li>
-          <li><span class="feat-check">✓</span> Sai's Precision Desk analysis</li>
-          <li><span class="feat-check">✓</span> Iravan's Desk — high-vol DCA thesis</li>
-          <li><span class="feat-check">✓</span> Annotated chart screenshots</li>
-          <li><span class="feat-check">✓</span> Weekly signal digest email</li>
-          <li><span class="feat-check">✓</span> Private Discord community</li>
-          <li><span class="feat-check">✓</span> New signal alerts</li>
-        </ul>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;" data-action="premium:toggle">Preview Premium (Demo) →</button>
-      </div>
-    </div>
-    <div class="pricing-note">
-      <strong>🔒 Early Bird pricing locks in at £2.99/mo forever.</strong> Price increases to £9.99/mo after our first 200 subscribers. LSE-backed. Built in public. Transparent track record.
+    <div class="disc-wrap">
+      <h2>Disclosures &amp; important information</h2>
+
+      <h3>Who we are</h3>
+      <p>The Alpha Seeker is run by Sai and Iravan as a personal project. We are not authorised or regulated by the Financial Conduct Authority, and we are not financial advisers.</p>
+
+      <h3>Not investment advice</h3>
+      <p>Everything on this site and in our newsletter is general information and education. Nothing here is investment advice, a personal recommendation, or an invitation or inducement to buy, sell or hold any investment. We do not know your circumstances, objectives or attitude to risk. If you need advice, speak to an FCA-authorised adviser.</p>
+
+      <h3>What the screener does</h3>
+      <p>The screener applies the same mechanical rules to public price and volume data for every stock. Its labels (for example "21 EMA pullback, light volume") describe where a chart sits right now. They are not signals to trade, and the same chart can be read many ways.</p>
+      <p>"History" figures show what followed a pattern on that stock's own past prices. They are in-sample, before trading costs, often based on few occurrences, and do not predict future returns.</p>
+
+      <h3>Our own views and conflicts of interest</h3>
+      <p>Commentary on a stock is the named author's personal opinion. Every note states whether its author holds a position in that stock. We may buy or sell stocks we write about, and our views can change without notice.</p>
+
+      <h3>Risk</h3>
+      <p>The stocks covered are mostly high-volatility growth and small-cap names. Their prices can fall sharply and quickly, and you can lose all of the money you invest. Past performance is not a reliable indicator of future results.</p>
+
+      <h3>Data</h3>
+      <p>End-of-day price history from EODHD; intraday quotes and embedded charts from TradingView. Data can be delayed, incomplete or wrong, and we give no warranty as to its accuracy.</p>
     </div>
   </div>
 </section>
@@ -314,17 +267,16 @@
   <div class="container">
     <div class="footer-bottom">
       <div>
-        <p><strong>Disclaimer:</strong> The Alpha Seeker Screener provides automated educational analysis only. Signals are algorithmically generated and do not constitute personalised financial advice. Not FCA-authorised. Always conduct your own research. Capital is at risk.</p>
+        <p><strong>Important:</strong> General information and education only — not investment advice or a recommendation to buy, sell or hold any investment. The Alpha Seeker is not authorised or regulated by the FCA. Capital is at risk. See <a href="#disclosures" style="color:var(--t2)">Disclosures</a>.</p>
         <p style="margin-top:8px;">
           Charts powered by <a href="https://www.tradingview.com" target="_blank" rel="noopener" style="color:var(--t2);text-decoration:none;">TradingView</a> ·
-          Market data via <a href="https://finance.yahoo.com" target="_blank" rel="noopener" style="color:var(--t2);text-decoration:none;">Yahoo Finance</a> ·
-          Additional analysis at <a href="https://www.investing.com" target="_blank" rel="noopener" style="color:var(--t2);text-decoration:none;">Investing.com</a> ·
+          End-of-day data via <a href="https://eodhd.com" target="_blank" rel="noopener" style="color:var(--t2);text-decoration:none;">EODHD</a> ·
           © The Alpha Seeker 2026
         </p>
       </div>
       <div class="footer-links">
         <a href="#newsletter">Newsletter</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#disclosures">Disclosures</a>
         <a href="#" data-action="admin:show">Admin</a>
       </div>
     </div>

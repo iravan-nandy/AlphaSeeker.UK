@@ -7,6 +7,7 @@ import { STOCKS } from '../../data/symbols.js';
 import { S } from '../../state/store.js';
 import { renderCard } from '../grid.js';
 import { renderAnalystTab } from '../modal.js';
+import { neutralLabel } from '../describe.js';
 import { applyPremiumState } from '../premium.js';
 import { checkAdminPassphrase, grantAdmin } from '../../auth/entitlements.js';
 import { renderTlAdminEntries } from './trade-log.js';
@@ -109,20 +110,29 @@ export function renderAdminPanel() {
         <!-- PRECISION FORM -->
         <div class="admin-content-area active" id="adminArea-precision">
           <div class="admin-field">
-            <label>Signal Override</label>
+            <label>Chart-state label (optional)</label>
             <select class="admin-select" id="prec-sigOverride">
-              <option value="">Use auto-signal</option>
-              <option>PRECISION LONG ⚡</option>
-              <option>APPROACHING 👀</option>
-              <option>EXTENDED ⏸</option>
-              <option>WATCH 🔍</option>
-              <option>SELL ALERT 🚨</option>
-              <option>AVOID ❌</option>
+              <option value="">Use the screener's read</option>
+              <option value="PRECISION LONG ⚡">${neutralLabel('PRECISION LONG ⚡')}</option>
+              <option value="APPROACHING 👀">${neutralLabel('APPROACHING 👀')}</option>
+              <option value="EXTENDED ⏸">${neutralLabel('EXTENDED ⏸')}</option>
+              <option value="WATCH 🔍">${neutralLabel('WATCH 🔍')}</option>
+              <option value="SELL ALERT 🚨">${neutralLabel('SELL ALERT 🚨')}</option>
+              <option value="AVOID ❌">${neutralLabel('AVOID ❌')}</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Sai's position in this stock (required — shown publicly)</label>
+            <select class="admin-select" id="prec-position">
+              <option value="">— choose —</option>
+              <option value="none">No position</option>
+              <option value="long">Holds long</option>
+              <option value="short">Holds short</option>
             </select>
           </div>
           <div class="admin-field">
             <label>Your Analysis (Precision Desk view)</label>
-            <textarea class="admin-textarea" id="prec-analysis" placeholder="e.g. NVDA is forming a textbook 21 EMA pullback after a 28% run from the last base. Volume dried up to 65% of its 20-day average — exactly what we want. I'm watching for a bounce entry Monday morning above $XXX. Stop is below the 21 EMA at $XXX. Thesis: AI capex cycle intact, NVDA is the pick-and-shovel play."></textarea>
+            <textarea class="admin-textarea" id="prec-analysis" placeholder="Describe what the chart shows and why it interests you, e.g. NVDA has pulled back to its 21 EMA after a 28% run; volume is 65% of its 20-day average; the 200-day is rising. What would change my view: a close below the 50 EMA. Avoid telling readers what to buy, where to enter, or where to put a stop."></textarea>
           </div>
           <div class="admin-field">
             <label>Chart Screenshot URL (from Imgur, TradingView, etc)</label>
@@ -138,21 +148,30 @@ export function renderAdminPanel() {
         <!-- MOMENTUM FORM -->
         <div class="admin-content-area" id="adminArea-momentum">
           <div class="admin-field">
-            <label>Signal Override</label>
+            <label>Chart-state label (optional)</label>
             <select class="admin-select" id="mom-sigOverride">
-              <option value="">Use auto-signal</option>
-              <option>MOMENTUM LONG 🔥</option>
-              <option>BUILD POSITION 📈</option>
-              <option>VOLUME SURGE ⚡</option>
-              <option>HOLD / WATCH</option>
-              <option>WAIT 🕐</option>
-              <option>SELL ALERT 🚨</option>
-              <option>AVOID ❌</option>
+              <option value="">Use the screener's read</option>
+              <option value="MOMENTUM LONG 🔥">${neutralLabel('MOMENTUM LONG 🔥')}</option>
+              <option value="BUILD POSITION 📈">${neutralLabel('BUILD POSITION 📈')}</option>
+              <option value="VOLUME SURGE ⚡">${neutralLabel('VOLUME SURGE ⚡')}</option>
+              <option value="HOLD / WATCH">${neutralLabel('HOLD / WATCH')}</option>
+              <option value="WAIT 🕐">${neutralLabel('WAIT 🕐')}</option>
+              <option value="SELL ALERT 🚨">${neutralLabel('SELL ALERT 🚨')}</option>
+              <option value="AVOID ❌">${neutralLabel('AVOID ❌')}</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label>Iravan's position in this stock (required — shown publicly)</label>
+            <select class="admin-select" id="mom-position">
+              <option value="">— choose —</option>
+              <option value="none">No position</option>
+              <option value="long">Holds long</option>
+              <option value="short">Holds short</option>
             </select>
           </div>
           <div class="admin-field">
             <label>Your Analysis (Iravan's Desk view)</label>
-            <textarea class="admin-textarea" id="mom-analysis" placeholder="e.g. RKLB is near its 20-day high after consolidating for 3 weeks. I'm building a DCA position here with a first tranche at market open. The macro thesis is intact — launch demand is surging and RKLB is the only small-sat launch company with a fully vertically integrated model. Volume has picked up the last 2 sessions. First target: $XXX for +30%, stop at $XXX."></textarea>
+            <textarea class="admin-textarea" id="mom-analysis" placeholder="Describe the setup and your thesis as opinion, e.g. RKLB is near its 20-day high after three weeks of tight range; volume picked up the last two sessions. Thesis: launch demand and vertical integration. Risks: dilution, launch failures. Avoid entries, stops, targets or sizing for readers."></textarea>
           </div>
           <div class="admin-field">
             <label>Chart Screenshot URL</label>
@@ -199,6 +218,8 @@ export function loadAdminStock() {
     const sc = document.getElementById(`${desk.slice(0,4)}-screenshot`);
     if (so) so.value = c.signalOverride || '';
     if (ta) ta.value = c.analysis || '';
+    const po = document.getElementById(`${desk.slice(0,4)}-position`);
+    if (po) po.value = c.position || '';
     if (sc) { sc.value = c.screenshotUrl || ''; previewImg(desk.slice(0,4)); }
   });
   // Load trade log entries for this stock
@@ -218,9 +239,15 @@ export function saveAdmin(desk) {
   const sym = document.getElementById('adminStockSel')?.value;
   if (!sym) return;
   const prefix = desk === 'precision' ? 'prec' : 'mom';
+  // A published view on a named stock must say whether the author holds it.
+  if (document.getElementById(`${prefix}-analysis`)?.value && !document.getElementById(`${prefix}-position`)?.value) {
+    alert('Choose your position in this stock before saving — it is shown with your commentary.');
+    return;
+  }
   const obj = {
     signalOverride: document.getElementById(`${prefix}-sigOverride`)?.value || '',
     analysis:       document.getElementById(`${prefix}-analysis`)?.value   || '',
+    position:       document.getElementById(`${prefix}-position`)?.value  || '',
     screenshotUrl:  document.getElementById(`${prefix}-screenshot`)?.value || '',
   };
   saveAdminContent(sym, desk, obj);
